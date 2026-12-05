@@ -25,4 +25,8 @@ class DoctorService(private val doctorRepository: DoctorRepository) {
         return doctorRepository.addDoctor(doctor)
     }
 
+    fun deleteDoctor(id: Int): Boolean {
+        return doctorRepository.deleteDoctor(id)
+    }
+
 }

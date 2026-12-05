@@ -37,4 +37,8 @@ class DoctorRepository(private val doctors: MutableList<Doctor> = mutableListOf(
     fun getDoctorById(id: Int): Doctor? {
         return doctors.find { it.id == id }
     }
+
+    fun deleteDoctor(id: Int): Boolean {
+        return doctors.removeIf { it.id == id }
+    }
 }
