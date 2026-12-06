@@ -2,7 +2,8 @@ package repository
 
 import model.Doctor
 
-class DoctorRepository(private val doctors: MutableList<Doctor> = mutableListOf()) {
+class DoctorRepository(initialDoctors: List<Doctor> = emptyList()) {
+    private val doctors = initialDoctors.toMutableList()
     private var nextID = (doctors.maxOfOrNull { it.id } ?: 0) + 1 //this function determines next available ID in the list
 
     fun generateID(): Int {

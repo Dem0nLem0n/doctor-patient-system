@@ -2,7 +2,8 @@ package repository
 
 import model.Patient
 
-class PatientRepository(private val patients: MutableList<Patient> = mutableListOf()) {
+class PatientRepository(initialPatients: List<Patient> = emptyList()){
+    private val patients = initialPatients.toMutableList()
     private var nextID = (patients.maxOfOrNull { it.id } ?: 0) + 1
 
     fun getPatientById(id: Int): Patient? {
