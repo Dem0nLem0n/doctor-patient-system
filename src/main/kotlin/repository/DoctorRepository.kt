@@ -1,4 +1,4 @@
-package doctorRepository
+package repository
 
 import model.Doctor
 

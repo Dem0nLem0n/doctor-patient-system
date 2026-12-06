@@ -1,6 +1,6 @@
 package service
 
-import doctorRepository.DoctorRepository
+import repository.DoctorRepository
 import model.Doctor
 
 class DoctorService(private val doctorRepository: DoctorRepository) {
