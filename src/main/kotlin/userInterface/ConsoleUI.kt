@@ -40,6 +40,7 @@ class ConsoleUI(private val doctorService: DoctorService,
             println("5. Filter doctors")
             println("6. Search doctor by ID")
             println("7. Search doctor by last name")
+            println("8. Sort doctors by last name (A-Z)")
             println("0. Back to Main Menu")
 
             print("Choose an option: ")
@@ -52,6 +53,7 @@ class ConsoleUI(private val doctorService: DoctorService,
                 "5" -> filterDoctors()
                 "6" -> searchDoctorById()
                 "7" -> searchDoctorsByLastName()
+                "8" -> sortDoctorsByLastName()
                 "0" -> return
                 else -> println("Invalid option!")
             }
@@ -229,6 +231,18 @@ class ConsoleUI(private val doctorService: DoctorService,
         }
     }
 
+    private fun sortDoctorsByLastName() {
+        val doctors = doctorService.sortDoctorsByLastName()
+
+        if (doctors.isEmpty()) {
+            println("No doctors found!")
+        } else {
+            println("Doctors sorted by last name:")
+
+            doctors.forEach { doctor -> println(doctor) }
+        }
+    }
+
     //PATIENTS
 
     private fun patientMenu() {
@@ -241,6 +255,7 @@ class ConsoleUI(private val doctorService: DoctorService,
             println("5. Filter patients")
             println("6. Search patient by ID")
             println("7. Search Patient by last name")
+            println("8. Sort patient by last name (A-Z)")
             println("0. Back to Main Menu")
 
             print("Choose an option: ")
@@ -253,6 +268,7 @@ class ConsoleUI(private val doctorService: DoctorService,
                 "5" -> filterPatients()
                 "6" -> searchPatientById()
                 "7" -> searchPatientsByLastName()
+                "8" -> sortPatientsByLastName()
                 "0" -> return
                 else -> println("Invalid option!")
             }
@@ -410,6 +426,20 @@ class ConsoleUI(private val doctorService: DoctorService,
             println("Found patients:")
 
             patients.forEach { patient -> println(patient) }
+        }
+    }
+
+    private fun sortPatientsByLastName() {
+        val patients = patientService.sortPatientsByLastName()
+
+        if (patients.isEmpty()) {
+            println("No patients found!")
+        } else {
+            println("Patients sorted by last name:")
+
+            patients.forEach { patient ->
+                println(patient)
+            }
         }
     }
 
