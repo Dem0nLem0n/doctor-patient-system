@@ -23,10 +23,6 @@ class PatientRepository(initialPatients: List<Patient> = emptyList()){
         return true
     }
 
-    fun removePatient(patient: Patient): Boolean {
-        return patients.remove(patient)
-    }
-
     fun listAllPatients(): MutableList<Patient> {
         return patients
     }

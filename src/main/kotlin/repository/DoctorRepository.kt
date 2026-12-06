@@ -19,10 +19,6 @@ class DoctorRepository(initialDoctors: List<Doctor> = emptyList()) {
         return true
     }
 
-    fun removeDoctor(doctor: Doctor): Boolean {
-        return doctors.remove(doctor)
-    }
-
     fun listAllDoctors(): MutableList<Doctor> {
         return doctors
     }
@@ -35,11 +31,11 @@ class DoctorRepository(initialDoctors: List<Doctor> = emptyList()) {
         return true
     }
 
-    fun getDoctorById(id: Int): Doctor? {
-        return doctors.find { it.id == id }
-    }
-
     fun deleteDoctor(id: Int): Boolean {
         return doctors.removeIf { it.id == id }
+    }
+
+    fun getDoctorById(id: Int): Doctor? {
+        return doctors.find { it.id == id }
     }
 }
