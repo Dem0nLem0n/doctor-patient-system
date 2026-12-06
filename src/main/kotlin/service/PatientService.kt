@@ -62,4 +62,13 @@ class PatientService(private val patientRepository: PatientRepository) {
         return patientRepository.listAllPatients().filter { it.city.equals(city, ignoreCase = true) }
     }
 
+    fun searchPatientById(id: Int): Patient? {
+        return patientRepository.getPatientById(id)
+    }
+
+    fun searchPatientsByLastName(lastName: String): List<Patient> {
+        return patientRepository.listAllPatients()
+            .filter { it.lastName.contains(lastName, ignoreCase = true) }
+    }
+
 }

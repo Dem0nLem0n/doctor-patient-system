@@ -38,6 +38,8 @@ class ConsoleUI(private val doctorService: DoctorService,
             println("3. Update Doctor")
             println("4. Delete Doctor")
             println("5. Filter doctors")
+            println("6. Search doctor by ID")
+            println("7. Search doctor by last name")
             println("0. Back to Main Menu")
 
             print("Choose an option: ")
@@ -48,6 +50,8 @@ class ConsoleUI(private val doctorService: DoctorService,
                 "3" -> updateDoctor()
                 "4" -> deleteDoctor()
                 "5" -> filterDoctors()
+                "6" -> searchDoctorById()
+                "7" -> searchDoctorsByLastName()
                 "0" -> return
                 else -> println("Invalid option!")
             }
@@ -191,6 +195,40 @@ class ConsoleUI(private val doctorService: DoctorService,
         }
     }
 
+    private fun searchDoctorById() {
+        print("Enter doctor ID: ")
+        val id = readlnOrNull()?.toIntOrNull()
+
+        if (id == null) {
+            println("Invalid ID!")
+            return
+        }
+
+        val doctor = doctorService.searchDoctorById(id)
+
+        if (doctor == null) {
+            println("Doctor not found!")
+        } else {
+            println("Doctor found:")
+            println(doctor)
+        }
+    }
+
+    private fun searchDoctorsByLastName() {
+        print("Enter doctor's last name: ")
+        val lastName = readlnOrNull() ?: ""
+
+        val doctors = doctorService.searchDoctorsByLastName(lastName)
+
+        if (doctors.isEmpty()) {
+            println("No doctors found!")
+        } else {
+            println("Found doctors:")
+
+            doctors.forEach { doctor -> println(doctor) }
+        }
+    }
+
     //PATIENTS
 
     private fun patientMenu() {
@@ -201,6 +239,8 @@ class ConsoleUI(private val doctorService: DoctorService,
             println("3. Update Patient")
             println("4. Delete Patient")
             println("5. Filter patients")
+            println("6. Search patient by ID")
+            println("7. Search Patient by last name")
             println("0. Back to Main Menu")
 
             print("Choose an option: ")
@@ -211,6 +251,8 @@ class ConsoleUI(private val doctorService: DoctorService,
                 "3" -> updatePatient()
                 "4" -> deletePatient()
                 "5" -> filterPatients()
+                "6" -> searchPatientById()
+                "7" -> searchPatientsByLastName()
                 "0" -> return
                 else -> println("Invalid option!")
             }
@@ -334,6 +376,40 @@ class ConsoleUI(private val doctorService: DoctorService,
             println("No patients found!")
         } else {
             patients.forEach { println(it) }
+        }
+    }
+
+    private fun searchPatientById() {
+        print("Enter patient ID: ")
+        val id = readlnOrNull()?.toIntOrNull()
+
+        if (id == null) {
+            println("Invalid ID!")
+            return
+        }
+
+        val patient = patientService.searchPatientById(id)
+
+        if (patient == null) {
+            println("Patient not found!")
+        } else {
+            println("Patient found:")
+            println(patient)
+        }
+    }
+
+    private fun searchPatientsByLastName() {
+        print("Enter patient's last name: ")
+        val lastName = readlnOrNull() ?: ""
+
+        val patients = patientService.searchPatientsByLastName(lastName)
+
+        if (patients.isEmpty()) {
+            println("No patients found!")
+        } else {
+            println("Found patients:")
+
+            patients.forEach { patient -> println(patient) }
         }
     }
 

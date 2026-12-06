@@ -90,4 +90,75 @@ class PatientServiceTest {
         assertEquals("Hrynchenko", result[0].lastName)
         assertEquals("Waterford", result[0].city)
     }
+
+    @Test
+    fun `should search patient by id`() {
+        service.addPatient(
+            "John",
+            "Smith",
+            LocalDate.of(1990, 5, 12),
+            "0850000011",
+            "Waterford"
+        )
+
+        val result = service.searchPatientById(1)
+
+        assertNotNull(result)
+        assertEquals("John", result!!.firstName)
+        assertEquals("Smith", result.lastName)
+    }
+
+    @Test
+    fun `should return null when patient id does not exist`() {
+        val result = service.searchPatientById(999)
+
+        assertNull(result)
+    }
+
+    @Test
+    fun `should search patients by last name`() {
+        service.addPatient(
+            "John",
+            "Smith",
+            LocalDate.of(1990, 5, 12),
+            "0850000011",
+            "Waterford"
+        )
+
+        service.addPatient(
+            "Emily",
+            "Brown",
+            LocalDate.of(1985, 8, 23),
+            "0850000012",
+            "Dublin"
+        )
+
+        val result = service.searchPatientsByLastName("Smi")
+
+        assertEquals(1, result.size)
+        assertEquals("Smith", result[0].lastName)
+    }
+
+    @Test
+    fun `should return multiple patients with the same last name`() {
+        service.addPatient(
+            "John",
+            "Smith",
+            LocalDate.of(1990, 5, 12),
+            "0850000011",
+            "Waterford"
+        )
+
+        service.addPatient(
+            "David",
+            "Smith",
+            LocalDate.of(1985, 8, 23),
+            "0850000012",
+            "Dublin"
+        )
+
+        val result = service.searchPatientsByLastName("Smith")
+
+        assertEquals(2, result.size)
+    }
 }

@@ -69,4 +69,12 @@ class DoctorService(private val doctorRepository: DoctorRepository) {
         return doctorRepository.listAllDoctors().filter { it.specialization.equals(specialization, ignoreCase = true) }
     }
 
+    fun searchDoctorById(id: Int): Doctor? {
+        return doctorRepository.getDoctorById(id)
+    }
+
+    fun searchDoctorsByLastName(lastName: String): List<Doctor> {
+        return doctorRepository.listAllDoctors().filter { it.lastName.contains(lastName, ignoreCase = true) }
+    }
+
 }
