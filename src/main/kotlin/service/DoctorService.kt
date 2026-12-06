@@ -4,6 +4,11 @@ import repository.DoctorRepository
 import model.Doctor
 
 class DoctorService(private val doctorRepository: DoctorRepository) {
+
+    fun getDoctorById(id: Int): Doctor? {
+        return doctorRepository.getDoctorById(id)
+    }
+
     fun addDoctor(
         firstName: String,
         lastName: String,
@@ -27,6 +32,33 @@ class DoctorService(private val doctorRepository: DoctorRepository) {
 
     fun deleteDoctor(id: Int): Boolean {
         return doctorRepository.deleteDoctor(id)
+    }
+
+    fun updateDoctor(
+        id: Int,
+        firstName: String,
+        lastName: String,
+        phoneNumber: String,
+        email: String,
+        city: String,
+        specialization: String
+    ): Boolean {
+
+        val updatedDoctor = Doctor(
+            id = id,
+            firstName = firstName,
+            lastName = lastName,
+            phoneNumber = phoneNumber,
+            email = email,
+            city = city,
+            specialization = specialization
+        )
+
+        return doctorRepository.updateDoctor(id, updatedDoctor)
+    }
+
+    fun listAllDoctors(): MutableList<Doctor> {
+        return doctorRepository.listAllDoctors()
     }
 
 }

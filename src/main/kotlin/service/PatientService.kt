@@ -5,6 +5,11 @@ import model.Patient
 import java.time.LocalDate
 
 class PatientService(private val patientRepository: PatientRepository) {
+
+    fun getPatientById(id: Int): Patient? {
+        return patientRepository.getPatientById(id)
+    }
+
     fun addPatient(
         firstName: String,
         lastName: String,
@@ -27,4 +32,30 @@ class PatientService(private val patientRepository: PatientRepository) {
     fun deletePatient(id: Int): Boolean {
         return patientRepository.deletePatient(id)
     }
+
+    fun updatePatient(
+        id: Int,
+        firstName: String,
+        lastName: String,
+        dateOfBirth: LocalDate,
+        phoneNumber: String,
+        city: String
+    ): Boolean {
+
+        val updatedPatient = Patient(
+            id = id,
+            firstName = firstName,
+            lastName = lastName,
+            dateOfBirth = dateOfBirth,
+            phoneNumber = phoneNumber,
+            city = city,
+        )
+
+        return patientRepository.updatePatient(id, updatedPatient)
+    }
+
+    fun listAllPatients(): MutableList<Patient> {
+        return patientRepository.listAllPatients()
+    }
+
 }

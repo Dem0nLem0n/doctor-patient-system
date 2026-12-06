@@ -5,6 +5,10 @@ import model.Patient
 class PatientRepository(private val patients: MutableList<Patient> = mutableListOf()) {
     private var nextID = (patients.maxOfOrNull { it.id } ?: 0) + 1
 
+    fun getPatientById(id: Int): Patient? {
+        return patients.find { it.id == id }
+    }
+
     fun generateID(): Int {
         return nextID++
     }
@@ -32,10 +36,6 @@ class PatientRepository(private val patients: MutableList<Patient> = mutableList
 
         patients[index] = updated
         return true
-    }
-
-    fun getPatientById(id: Int): Patient? {
-        return patients.find { it.id == id }
     }
 
     fun deletePatient(id: Int): Boolean {
