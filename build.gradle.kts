@@ -1,6 +1,7 @@
 plugins {
     id("java")
     kotlin("jvm")
+    id("org.jetbrains.dokka") version "2.2.0"
 }
 
 group = "setu.ie"

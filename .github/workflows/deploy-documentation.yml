@@ -36,7 +36,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Generate Documentation
-        run: ./gradlew dokkaGenerateHtml
+        run: ./gradlew dokkaGenerate
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
