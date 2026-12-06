@@ -77,4 +77,8 @@ class DoctorService(private val doctorRepository: DoctorRepository) {
         return doctorRepository.listAllDoctors().filter { it.lastName.contains(lastName, ignoreCase = true) }
     }
 
+    fun sortDoctorsByLastName(): List<Doctor> {
+        return doctorRepository.listAllDoctors().sortedBy { it.lastName.lowercase() }
+    }
+
 }
