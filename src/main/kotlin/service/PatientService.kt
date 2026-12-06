@@ -58,4 +58,8 @@ class PatientService(private val patientRepository: PatientRepository) {
         return patientRepository.listAllPatients()
     }
 
+    fun filterPatientsByCity(city: String): List<Patient> {
+        return patientRepository.listAllPatients().filter { it.city.equals(city, ignoreCase = true) }
+    }
+
 }

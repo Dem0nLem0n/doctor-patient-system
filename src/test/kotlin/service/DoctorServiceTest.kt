@@ -64,4 +64,40 @@ class DoctorServiceTest {
         assertTrue(result)
         assertNull(repository.getDoctorById(1))
     }
+
+    @Test
+    fun `should filter doctors by city`() {
+        service.addDoctor(
+            "Dmytro", "Hrynchenko", "0851234567",
+            "dima@gmail.com", "Waterford", "Cardiology"
+        )
+
+        service.addDoctor(
+            "David", "Brown", "0857654321",
+            "david@gmail.com", "Dublin", "Neurology"
+        )
+
+        val result = service.filterDoctorsByCity("Waterford")
+
+        assertEquals(1, result.size)
+        assertEquals("Dmytro", result[0].firstName)
+    }
+
+    @Test
+    fun `should filter doctors by specialization`() {
+        service.addDoctor(
+            "Dmytro", "Hrynchenko", "0851234567",
+            "dima@gmail.com", "Waterford", "Cardiology"
+        )
+
+        service.addDoctor(
+            "David", "Brown", "0857654321",
+            "david@gmail.com", "Dublin", "Neurology"
+        )
+
+        val result = service.filterDoctorsBySpecialization("Cardiology")
+
+        assertEquals(1, result.size)
+        assertEquals("Dmytro", result[0].firstName)
+    }
 }

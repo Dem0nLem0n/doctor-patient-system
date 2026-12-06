@@ -64,4 +64,30 @@ class PatientServiceTest {
         assertTrue(result)
         assertNull(repository.getPatientById(1))
     }
+
+    @Test
+    fun `should filter patients by city`() {
+        service.addPatient(
+            "Dmytro",
+            "Hrynchenko",
+            LocalDate.of(2004,8,8),
+            "0877822309",
+            "Waterford",
+        )
+
+        service.addPatient(
+            "David",
+            "Brown",
+            LocalDate.of(1995, 8, 20),
+            "0857654321",
+            "Dublin"
+        )
+
+        val result = service.filterPatientsByCity("Waterford")
+
+        assertEquals(1, result.size)
+        assertEquals("Dmytro", result[0].firstName)
+        assertEquals("Hrynchenko", result[0].lastName)
+        assertEquals("Waterford", result[0].city)
+    }
 }
